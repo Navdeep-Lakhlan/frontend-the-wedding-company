@@ -16,13 +16,35 @@
 
 body {
   color: var(--foreground);
-  background: linear-gradient(180deg, #E3F2FD 0%, #BBDEFB 30%, #FFFFFF 100%);
+  background: linear-gradient(135deg, #F0F9FF 0%, #E0F2FE 25%, #F0FDF4 50%, #FEF3C7 75%, #FFFFFF 100%);
+  background-attachment: fixed;
   min-height: 100vh;
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  position: relative;
+  overflow-x: hidden;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, 
+    rgba(240, 249, 255, 0.4) 0%, 
+    rgba(224, 242, 254, 0.4) 20%,
+    rgba(240, 253, 244, 0.4) 40%,
+    rgba(254, 243, 199, 0.3) 60%,
+    rgba(255, 255, 255, 0.5) 80%,
+    rgba(240, 249, 255, 0.3) 100%
+  );
+  pointer-events: none;
+  z-index: 0;
 }
 
 @layer utilities {
